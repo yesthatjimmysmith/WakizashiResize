@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<PublishAot>true</PublishAot>
+		<!-- Specify a runtime identifier to allow CsWin32 to generate architecture-specific APIs -->
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<DisableRuntimeMarshalling>false</DisableRuntimeMarshalling>
+		<PublishTrimmed>true</PublishTrimmed>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<AssemblyName>WakizashiResize</AssemblyName>
+		<RootNamespace>WakizashiResize</RootNamespace>
+		<Version>0.1.0</Version>
+		<AssemblyVersion>0.1.0.0</AssemblyVersion>
+		<FileVersion>0.1.0.0</FileVersion>
+		<Description>Wakizashi window resize utility</Description>
+		<Company>Wakizashi Resize</Company>
+		<Product>Wakizashi Resize</Product>
+		<ApplicationIcon>..\WakizashiResize.Installer\WakizashiResize.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="WakizashiResize.Tests" />
+		<PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.*" PrivateAssets="all" />
+		<PackageReference Include="System.Drawing.Common" Version="10.0.14" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AdditionalFiles Include="NativeMethods.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="..\WakizashiResize.Installer\WakizashiResize.png">
+			<LogicalName>WakizashiResize.icon.png</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

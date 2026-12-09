@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug WakizashiResize",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build WakizashiResize",
+      "program": "${workspaceFolder}\\WakizashiResize\\bin\\Debug\\net10.0-windows\\win-x64\\WakizashiResize.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}\\WakizashiResize\\bin\\Debug\\net10.0-windows\\win-x64",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "justMyCode": false
+    }
+  ]
+}

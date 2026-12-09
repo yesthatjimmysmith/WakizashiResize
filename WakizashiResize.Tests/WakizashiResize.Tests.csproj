@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FlaUI.Core" Version="5.0.0" />
+    <PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.14" />
+    <PackageReference Include="xunit" Version="2.5.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WakizashiResize\WakizashiResize.csproj" />
+  </ItemGroup>
+
+  <Target Name="CopyAppRuntimeFilesForIntegrationTests" AfterTargets="Build">
+    <ItemGroup>
+      <AppRuntimeFiles Include="$(MSBuildThisFileDirectory)..\WakizashiResize\bin\$(Configuration)\net10.0-windows\win-x64\*.*" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)WakizashiResizeApp" />
+    <Copy SourceFiles="@(AppRuntimeFiles)"
+          DestinationFolder="$(OutDir)WakizashiResizeApp"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

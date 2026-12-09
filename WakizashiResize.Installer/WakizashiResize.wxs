@@ -1,0 +1,101 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Wakizashi Resize"
+    Manufacturer="WakizashiResize"
+    Version="$(var.Version)"
+    UpgradeCode="b7c3cc80-8ab2-45fd-a67d-6c4c0f8cf4f6">
+
+    <MajorUpgrade
+      DowngradeErrorMessage="A newer version of Wakizashi Resize is already installed." />
+
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="WakizashiResizeIcon"
+          SourceFile="$(var.ProjectDir)\WakizashiResize.ico" />
+    <Property Id="ARPPRODUCTICON" Value="WakizashiResizeIcon" />
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="WakizashiResize">
+        <Component Id="MainExecutable" Guid="d3dfcf29-7609-4f62-a6f2-dfcf94ec2b7d">
+          <File Id="WakizashiResizeExe"
+                Source="$(var.PublishDir)\WakizashiResize.exe"
+                KeyPath="yes" />
+          <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+        </Component>
+
+        <Component Id="AppSettings" Guid="f6df4ce1-65ab-4a4d-87d7-ff384ef20b31">
+          <File Id="AppSettingsJson"
+                Source="$(var.PublishDir)\appsettings.json"
+                KeyPath="yes" />
+        </Component>
+
+        <Component Id="ReadmeFile" Guid="43d79c1e-1189-44d8-a5a2-5fc16ef5a9cb">
+          <File Id="ReadmeMd"
+                Source="$(var.PublishDir)\readme.md"
+                KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Wakizashi Resize">
+        <Component Id="StartMenuShortcut" Guid="af9c43a3-f2bc-4a49-b2f4-4173072a6b4f">
+          <Shortcut Id="ApplicationStartMenuShortcut"
+                    Name="Wakizashi Resize"
+                    Description="Resize and move windows"
+                    Icon="WakizashiResizeIcon"
+                    Target="[INSTALLFOLDER]WakizashiResize.exe"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="RemoveApplicationProgramsFolder"
+                        Directory="ApplicationProgramsFolder"
+                        On="uninstall" />
+          <RegistryValue Root="HKCU"
+                         Key="Software\WakizashiResize"
+                         Name="StartMenuShortcut"
+                         Type="integer"
+                         Value="1"
+                         KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="StartupFolder">
+      <Component Id="StartupShortcut" Guid="9f6e4a5d-6218-4d4e-b0c1-a1e8ad7c8a12">
+        <Shortcut Id="ApplicationStartupShortcut"
+                  Name="Wakizashi Resize"
+                  Description="Start Wakizashi Resize"
+                  Icon="WakizashiResizeIcon"
+                  Target="[INSTALLFOLDER]WakizashiResize.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\WakizashiResize"
+                       Name="StartupShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+        <RemoveFolder Id="RemoveStartupFolder" Directory="StartupFolder" On="uninstall" />
+      </Component>
+    </StandardDirectory>
+
+    <CustomAction Id="LaunchApplication"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="[INSTALLFOLDER]WakizashiResize.exe"
+                  Execute="immediate"
+                  Impersonate="yes"
+                  Return="asyncNoWait" />
+
+    <InstallExecuteSequence>
+      <Custom Action="LaunchApplication"
+              After="InstallFinalize"
+              Condition="NOT Installed" />
+    </InstallExecuteSequence>
+
+    <Feature Id="Complete" Title="Wakizashi Resize" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="AppSettings" />
+      <ComponentRef Id="ReadmeFile" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="StartupShortcut" />
+    </Feature>
+  </Package>
+</Wix>

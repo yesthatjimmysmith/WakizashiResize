@@ -1,0 +1,21 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WakizashiResize", "WakizashiResize\WakizashiResize.csproj", "{2150E333-8FDC-42A3-9474-7E123F1E0B99}"
+EndProject
+Project("{9A19103F-16F7-4827-B678-78344037980B}") = "WakizashiResize.Tests", "WakizashiResize.Tests\WakizashiResize.Tests.csproj", "{A1B2C3D4-E5F6-4A5B-9C8D-7E6F5A4B3C2D1}"
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		Debug = Debug
+		Release = Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{2150E333-8FDC-42A3-9474-7E123F1E0B99}.Debug = Debug
+		{2150E333-8FDC-42A3-9474-7E123F1E0B99}.Release = Release
+		{A1B2C3D4-E5F6-4A5B-9C8D-7E6F5A4B3C2D1}.Debug = Debug
+		{A1B2C3D4-E5F6-4A5B-9C8D-7E6F5A4B3C2D1}.Release = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = solution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
